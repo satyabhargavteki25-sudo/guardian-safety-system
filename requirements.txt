@@ -1,0 +1,7 @@
+python-dotenv
+requests
+pyautogui
+pynput
+SpeechRecognition
+PyAudio
+opencv-python
