@@ -1,85 +1,56 @@
-"""
-Configuration settings for Safety System
+﻿"""
+Configuration settings for Guardian Safety System
 """
 
 import os
-from dataclasses import dataclass
-from typing import List, Optional
+from dataclasses import dataclass, field
+from typing import List
 from dotenv import load_dotenv
 
 load_dotenv()
 
 
 @dataclass
-class TelegramConfig:
-    """Telegram configuration"""
-    bot_token: str = os.getenv("TELEGRAM_BOT_TOKEN", "")
-    chat_id: str = os.getenv("TELEGRAM_CHAT_ID", "")
-    user_id: str = os.getenv("USER_ID", "")
-    parent_phone: str = os.getenv("PARENT_PHONE", "")
-
-
-@dataclass
-class OllamaConfig:
-    """Ollama configuration"""
-    url: str = os.getenv("OLLAMA_URL", "http://localhost:11434/api/generate")
-    model: str = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
-    temperature: float = 0.7
-    max_tokens: int = 300
-    timeout: int = 60
-
-
-@dataclass
-class AlertConfig:
-    """Alert configuration"""
-    cooldown_seconds: int = 30
-    max_retries: int = 3
-    distress_threshold: int = 50
-    high_risk_threshold: int = 70
-
-
-@dataclass
-class AudioConfig:
-    """Audio configuration"""
-    energy_threshold: int = 1500
-    pause_threshold: float = 1.0
-    dynamic_energy: bool = True
-    listen_timeout: int = 5
-    phrase_time_limit: int = 10
-
-
-@dataclass
-class DatabaseConfig:
-    """Database configuration"""
-    path: str = os.getenv("DB_PATH", "guardian.db")
-
-
-@dataclass
 class Settings:
     """Main settings class"""
-    telegram: TelegramConfig = TelegramConfig()
-    ollama: OllamaConfig = OllamaConfig()
-    alert: AlertConfig = AlertConfig()
-    audio: AudioConfig = AudioConfig()
-    database: DatabaseConfig = DatabaseConfig()
+    # Telegram
+    telegram_bot_token: str = "8134358449:AAEIBDSyQ_lIIC0uTSQ6ZWgIJHFcqSKlqMc"
+    telegram_chat_id: str = "6603485937"
+    user_id: str = "8333879474"
+    parent_phone: str = "8688856097"
     
-    # Monitoring Keywords
-    distress_keywords: List[str] = None
+    # Ollama
+    ollama_url: str = "http://localhost:11434/api/generate"
+    ollama_model: str = "llama3.2:3b"
+    
+    # Alert
+    alert_cooldown: int = 30
+    distress_threshold: int = 50
+    
+    # Database
+    db_path: str = "guardian.db"
+    
+    # Audio
+    energy_threshold: int = 1500
+    pause_threshold: float = 1.0
+    
+    # Distress Keywords
+    distress_keywords: List[str] = field(default_factory=lambda: [
+        "die", "suicide", "kill", "kill myself", "want to die",
+        "end my life", "no reason to live", "worthless", "hopeless",
+        "depressed", "sad", "lonely", "anxiety", "anxious", "scared",
+        "panic", "stress", "crying", "pain", "help", "emergency",
+        "save me", "danger", "hurt", "bleeding", "attack",
+        "bully", "bullying", "harass", "abuse", "alone",
+        "khatam", "marna", "akela", "tension", "fear"
+    ])
     
     # Emergency Phrases
-    emergency_phrases: List[str] = None
-    
-    def __post_init__(self):
-        # Define monitoring keywords related to safety and assistance
-        self.distress_keywords = [
-            "help", "emergency", "save", "danger", 
-            "hurt", "attack", "scared", "fear"
-        ]
-        
-        # Define specific phrases for immediate attention
-        self.emergency_phrases = [
-            "help me please", "i need help", "emergency"
-        ]
+    emergency_phrases: List[str] = field(default_factory=lambda: [
+        "i want to die", "kill myself", "end my life", 
+        "help me please", "someone help me", "i need help", 
+        "save me", "emergency"
+    ])
 
 
 # Global settings instance

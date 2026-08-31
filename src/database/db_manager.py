@@ -1,4 +1,4 @@
-"""
+﻿"""
 Database manager for Guardian
 """
 
@@ -45,39 +45,46 @@ class DatabaseManager:
         
         conn.commit()
         conn.close()
+        print(f"Database initialized at {self.db_path}")
     
     def save_chat_history(self, text: str, analysis: Dict, source: str) -> None:
         """Save chat history to database"""
-        conn = sqlite3.connect(self.db_path)
-        c = conn.cursor()
-        c.execute('''
-            INSERT INTO chat_history (text, emotion, distress_level, risk_category, source)
-            VALUES (?, ?, ?, ?, ?)
-        ''', (
-            text[:500],
-            analysis.get('emotion', 'unknown'),
-            analysis.get('distress_level', 0),
-            analysis.get('risk_category', 'Safe'),
-            source
-        ))
-        conn.commit()
-        conn.close()
+        try:
+            conn = sqlite3.connect(self.db_path)
+            c = conn.cursor()
+            c.execute('''
+                INSERT INTO chat_history (text, emotion, distress_level, risk_category, source)
+                VALUES (?, ?, ?, ?, ?)
+            ''', (
+                text[:500],
+                analysis.get('emotion', 'unknown'),
+                analysis.get('distress_level', 0),
+                analysis.get('risk_category', 'Safe'),
+                source
+            ))
+            conn.commit()
+            conn.close()
+        except Exception as e:
+            print(f"Database error: {e}")
     
     def save_alert(self, trigger_word: str, context: str, emotion: str,
                    distress_level: int, risk_category: str, source: str) -> None:
         """Save alert to database"""
-        conn = sqlite3.connect(self.db_path)
-        c = conn.cursor()
-        c.execute('''
-            INSERT INTO alerts (trigger_word, context, emotion, distress_level, risk_category, source)
-            VALUES (?, ?, ?, ?, ?, ?)
-        ''', (
-            trigger_word[:100],
-            context[:500],
-            emotion,
-            distress_level,
-            risk_category,
-            source
-        ))
-        conn.commit()
-        conn.close()
+        try:
+            conn = sqlite3.connect(self.db_path)
+            c = conn.cursor()
+            c.execute('''
+                INSERT INTO alerts (trigger_word, context, emotion, distress_level, risk_category, source)
+                VALUES (?, ?, ?, ?, ?, ?)
+            ''', (
+                trigger_word[:100],
+                context[:500],
+                emotion,
+                distress_level,
+                risk_category,
+                source
+            ))
+            conn.commit()
+            conn.close()
+        except Exception as e:
+            print(f"Database error: {e}")

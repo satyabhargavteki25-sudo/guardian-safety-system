@@ -1,7 +1,16 @@
-python-dotenv
-requests
-pyautogui
-pynput
-SpeechRecognition
-PyAudio
-opencv-python
+﻿# Core dependencies
+pynput==1.8.2
+pyautogui==0.9.54
+requests==2.31.0
+python-dotenv==1.0.0
+
+# Audio
+SpeechRecognition==3.10.1
+PyAudio==0.2.14
+
+# Vision - Fixed version
+opencv-python==4.10.0.84
+numpy==1.26.4
+
+# Optional: For testing
+pytest==7.4.0

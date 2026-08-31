@@ -1,20 +1,52 @@
+﻿# Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
+*.so
 .Python
 env/
 venv/
 .venv/
-*.db
-*.log
-screenshot_*.png
-camera_*.png
-.env
-.DS_Store
-*.egg-info/
+ENV/
 dist/
 build/
+*.egg-info/
+*.egg
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Screenshots and Camera images
+screenshot_*.png
+camera_*.png
+test_*.png
+test_*.jpg
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Project specific
+data/
+guardian.db
